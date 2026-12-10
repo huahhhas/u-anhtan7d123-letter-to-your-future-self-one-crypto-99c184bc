@@ -1,41 +1,32 @@
 #!/usr/bin/env python3
-"""Letter to Your Future Self: One Crypto Lesson.
+"""Letter to Your Future Self: One Crypto Lesson — make.fun bounty entry.
 
-Writes a single short letter to /output/entry.txt and prints it
-byte-identical to stdout. Standard library only.
+Writes one short letter to /output/entry.txt (and prints it byte-identical
+to stdout). Python stdlib only, deterministic.
 """
-
-import os
 
 LETTER = (
     "Dear future me,\n"
     "\n"
-    "Remember the night I sold everything at 3 a.m., after hours watching "
-    "the chart sink? I locked in the loss just to stop the fear \u2014 then "
-    "watched it climb back for weeks without me.\n"
+    "Remember the night you sold your first coins at 2 a.m. because the "
+    "chart was red and your hands were shaking? You woke to green candles "
+    "and a smaller wallet — but the real loss was sleep, and trust in "
+    "yourself.\n"
     "\n"
-    "That night taught me the dip was never the real cost. "
-    "Deciding while panicked was.\n"
+    "The lesson: fear sells cheaper than any dip. So decide before the "
+    "panic, write the plan down, and let the plan hold the coins when your "
+    "hands can't.\n"
     "\n"
-    "So now: nothing after midnight, and never sell a decision fear wrote. "
-    "Write down why you buy, and let future me check it first.\n"
+    "Reading this years from now, I hope you still check the plan "
+    "first — and sleep second.\n"
     "\n"
-    "Hold on. You survived the worst night. "
-    "You can survive the next one too.\n"
-    "\n"
-    "\u2014 me\n"
+    "Love,\n"
+    "you — the one who learned"
 )
 
-assert 1 <= len(LETTER) <= 500, f"letter is {len(LETTER)} chars, must be 1-500"
-assert LETTER.strip(), "letter must not be only whitespace"
+assert 1 <= len(LETTER) <= 500, f"letter length {len(LETTER)} out of range"
 
-
-def main() -> None:
-    os.makedirs("/output", exist_ok=True)
+if __name__ == "__main__":
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LETTER)
     print(LETTER, end="")
-
-
-if __name__ == "__main__":
-    main()
